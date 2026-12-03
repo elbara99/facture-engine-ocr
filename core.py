@@ -1,8 +1,9 @@
+import os
+import shutil
 import csv
 import re
 import sys
 import argparse
-import os
 import logging
 from typing import List, Dict, Tuple, Optional
 from dataclasses import dataclass
@@ -21,7 +22,7 @@ except ImportError as e:
     sys.exit(1)
 
 # Configuration
-TESSERACT_CMD = r'F:\telechargement\tesseract.exe'
+TESSERACT_CMD = os.environ.get('TESSERACT_CMD') or shutil.which('tesseract') or 'tesseract'
 pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
 
 # Force UTF-8 for Windows terminals

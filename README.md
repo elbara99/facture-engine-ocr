@@ -31,9 +31,9 @@ A robust, hybrid OCR and fuzzy matching engine designed to extract product infor
 3.  **Install Tesseract OCR**:
     *   Download and install Tesseract from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki).
     *   **Important**: During installation, select **Arabic** and **French** language data.
-    *   Update the `TESSERACT_CMD` path in `core.py` if necessary:
-        ```python
-        TESSERACT_CMD = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+    *   If `tesseract` is not on your PATH, set the `TESSERACT_CMD` environment variable:
+        ```bat
+        set TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe
         ```
 
 ## 🚀 Usage
@@ -62,7 +62,6 @@ python core.py invoice.jpg
     *   Format: `item_id, canonical_name, price`
 *   `synonyms.csv`: Mappings for common OCR errors to canonical names.
     *   Format: `canonical_name, synonym`
-*   `invoice.jpg`: Sample invoice image.
 
 ## ⚙️ Configuration
 
